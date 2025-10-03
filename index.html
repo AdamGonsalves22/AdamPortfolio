@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam Gonsalves - Game Developer & Technical Artist</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #eee;
+      background: #000;
+      line-height: 1.6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- Star Background ---------- */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .stars::before,
+    .stars::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                  radial-gradient(1px 1px at 40px 70px, #fff, transparent),
+                  radial-gradient(2px 2px at 50px 160px, #fff, transparent),
+                  radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                  radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+                  radial-gradient(1px 1px at 170px 100px, #fff, transparent),
+                  radial-gradient(2px 2px at 200px 150px, #fff, transparent);
+      background-size: 200px 200px;
+      animation: moveStars 40s linear infinite, twinkle 2s infinite alternate;
+    }
+
+    .stars::after {
+      animation-duration: 10s, 3s;
+      opacity: 0.5;
+    }
+
+    @keyframes moveStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    /* ---------- Header ---------- */
+    /* ===================== HEADER ===================== */
+header {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 60px 20px 40px;
+  text-align: center;
+  border-bottom: 2px solid #000000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+               0 0 20px rgba(255, 255, 255, 0.667);
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 15px 0 30px;
+  font-size: 1.4rem;
+  color: #727272;
+  font-weight: 400;
+}
+
+/* ===================== NAVIGATION ===================== */
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  display: inline-block;
+  margin: 0 18px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: #c9c9c9;
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: #c5c5c5;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      color: #ffffff;
+      border-bottom: 2px solid #444;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* ---------- Projects ---------- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.2s;
+    }
+
+    .project:hover {
+      transform: scale(1.05);
+    }
+
+    a.button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #ffffff;
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    a.button:hover {
+      background: #ffffff;
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-tabs {
+      display: flex;
+      justify-content: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .skill {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1 1 auto;
+      min-width: 250px;
+    }
+
+    .skill h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #ffffff;
+      font-size: 1.4rem;
+      border-bottom: 1px solid #444;
+      padding-bottom: 8px;
+    }
+
+    .icon-grid {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .icon-item {
+      width: 100px;
+      text-align: center;
+    }
+
+    .icon-item img {
+      width: 100px;
+      height: 100px;
+      display: block;
+      margin: 0 auto 8px;
+      transition: transform 0.2s;
+    }
+
+    .icon-item span {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #eee;
+    }
+
+    .icon-item:hover img {
+      transform: scale(1.15);
+    }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      max-width: 600px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .contact-item img {
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+    }
+
+    .contact-item a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+s
+    .contact-item a:hover {
+      color: #ffffff;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: rgba(34, 34, 34, 0.8);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Star Background -->
+  <div class="stars"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>Hi, I'm Adam Clyde Gonsalves</h1>
+    <p>---- Game Developer & Technical Artist ----</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a Creative Game Developer and Technical Artist experienced in Unity and Unreal Engine, 
+      skilled in gameplay programming and mechanics such as gyro controls, camera systems, and drag-and-drop functionality. 
+      Proficient in C, C#, C++, Java, JavaScript, HTML, and CSS with strong knowledge of game design principles. 
+      Experienced in creating both prototypes and polished projects, combining technical expertise, artistic skills, 
+      and creativity to deliver engaging and immersive player experiences.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <h3>AGNOSTIC (GAME JAM)</h3>
+        <div class="video-container">
+          <iframe src="Videos/agnostic.mp4" title="AGNOSTIC" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b><br>I participated in my first Global Game Jam, developing a third-person platformer based on the theme “Bubble.” 
+          Players navigate obstacles and gaps on a journey of self-reflection, with a short narrative that unfolds as they progress. 
+          I was responsible for designing the UI, while the rest of the gameplay and mechanics were developed by my team. 
+          The project blended storytelling with gameplay, providing an engaging experience where players master abilities while experiencing the evolving tale.
+          <br>
+          <a href="https://globalgamejam.org/games/2025/agnostic-0">CLICK HERE TO DOWNLOAD GAME</a>
+        </p>
+      </div>
+
+      <div class="project">
+        <h3> RISK BOUND (GAME JAM) </h3>
+        <div class="video-container">
+          <iframe src="Videos/Risk_bound.mp4" 
+                  title="Forgotten Library Gameplay" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b><br> RISKBOUND - Retro Hack & Slash Adventure | Brackeys Game Jam 2025.2
+          I contributed to RISKBOUND, a retro hack-and-slash adventure where every fight is a gamble. 
+          Players time strikes and master a deep combat system with light and heavy attacks, while gambling stats before each encounter for temporary advantages. 
+          I was responsible for designing the UI and implementing it using Blueprints in Unreal Engine 5, 
+          ensuring a smooth and intuitive interface that complements the high-risk, high-reward gameplay.
+          <br>
+          <a href="https://daddyvelvet13.itch.io/riskbound">CLICK HERE TO DOWNLOAD GAME</a>
+        </p>
+      </div>
+
+      <div class="project">
+        <h3> PATHFINDER (GAME JAM) </h3>
+        <div class="video-container">
+          <iframe src="Videos/pathfinder.mp4" 
+                  title="pathfinder" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b> <br> Participated in a college game jam with the theme “Boon and Bane,” where we developed a game in just two days. 
+          The concept involved one player controlling two characters simultaneously, guiding them to reach the arc at the same time. 
+          I was responsible for game design and UI, focusing on creating balanced mechanics and an intuitive interface under tight time constraints.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3> PARTICLE DOGER </h3>
+        <div class="video-container">
+          <iframe src="Videos/Particle_Doger.mp4" 
+                  title="Shader Experiments" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b><br> Developed a casual web game called Particle Dodger, built using HTML, CSS, and JavaScript. 
+          The game challenges players to dodge incoming particles for as long as possible, 
+          designed to provide quick and engaging gameplay experiences directly in the browser.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3> COLLIDER TEXT MECHANICS (PROTOTYPE) </h3>
+        <div class="video-container">
+          <iframe src="Videos/colider_mechanics.mp4" 
+                  title="TEXT" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b><br> Implemented a trigger-based event mechanic where text appears when the player enters a collider, 
+          adding interactivity and feedback to the gameplay.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3> GYROSCOPE MECHANIC (PROTOTYPE) </h3>
+        <div class="video-container">
+          <iframe src="Videos/Gyroscope_mechanics.mp4" 
+                  title="gyro" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b><br> Developed a gyroscope-based mechanic where moving the mobile device causes in-game objects to move, 
+          creating an immersive motion-controlled experience.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3> DRAG AND DROP MECHANIC (PROTOTYPE) </h3>
+        <div class="video-container">
+          <iframe src="Videos/drag_and_drop.mp4" 
+                  title="gyro" allowfullscreen></iframe>
+        </div>
+        <p>
+          <b>Description:</b><br> Implemented a drag-and-drop mechanic that allows players to interactively move and place objects, enhancing gameplay interactivity and user engagement.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Languages & Software</h2>
+    <div class="skills-tabs">
+      <div class="skill">
+        <h3>Programming Languages</h3>
+        <div class="icon-grid">
+          <div class="icon-item">
+            <img src="Images/C_Programming_Language.svg.png" alt="C"><span>C</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"><span>C++</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#"><span>C#</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"><span>HTML</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"><span>CSS</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><span>Java</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"><span>JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <h3>Game Engines</h3>
+        <div class="icon-grid">
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" alt="Unity">
+            <span>Unity</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg" alt="Unreal Engine">
+            <span>Unreal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <h3>Software & Tools</h3>
+        <div class="icon-grid">
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg" alt="Blender">
+            <span>Blender</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maya/maya-original.svg" alt="Maya">
+            <span>Maya</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" alt="Photoshop">
+            <span>Photoshop</span>
+          </div>
+          <div class="icon-item">
+            <img src="Images/Subsatnce_Painter.png" alt="Substance Painter">
+            <span>Substance Painter</span>
+          </div>
+          <div class="icon-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+            <span>Git / GitHub</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Email">
+      <a href="mailto:gonsalvesadam62@gmail.com">gonsalvesadam62@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
+      <a href="https://www.linkedin.com/in/adam-gonsalves/">linkedin.com/in/adam-gonsalves</a>
+    </div>
+    <div class="contact-item">
+      <img src="Images/GitHub_logo.png" alt="GitHub">
+      <a href="https://github.com/AdamGonsalves22">github.com/AdamGonsalves22</a>
+    </div>
+    <div class="contact-item">
+      <img src="Images/resume.jpg" alt="Resume">
+      <a href="Resume/Resume.pdf" target="_blank">Download Resume</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Adam Gonsalves | Portfolio Website</p>
+  </footer>
+</body>
+</html>
